@@ -1,0 +1,402 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Manta Software — Design System
+   Paleta "océano abisal": fondos profundos, cian eléctrico e índigo.
+   ────────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-canvas: #0b0f19;
+  --color-canvas-raised: #0e1424;
+  --color-surface: #131b2e;
+  --color-surface-raised: #1a2440;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.14);
+
+  --color-accent: #22d3ee;
+  --color-accent-soft: #67e8f9;
+  --color-secondary: #6366f1;
+  --color-secondary-soft: #818cf8;
+
+  --color-fg: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-subtle: #64748b;
+
+  --color-success: #34d399;
+  --color-danger: #fb7185;
+  --color-whatsapp: #25d366;
+
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1.4;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
+  --animate-aurora-a: aurora-a 18s ease-in-out infinite alternate;
+  --animate-aurora-b: aurora-b 22s ease-in-out infinite alternate;
+  --animate-aurora-c: aurora-c 26s ease-in-out infinite alternate;
+  --animate-spin-slow: rotate-slow 7s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-shine: shine 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-100%, 0, 0);
+    }
+  }
+
+  @keyframes aurora-a {
+    0% {
+      transform: translate3d(-8%, -4%, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(6%, 6%, 0) scale(1.15);
+    }
+  }
+
+  @keyframes aurora-b {
+    0% {
+      transform: translate3d(8%, 4%, 0) scale(1.1);
+    }
+    100% {
+      transform: translate3d(-6%, -8%, 0) scale(0.95);
+    }
+  }
+
+  @keyframes aurora-c {
+    0% {
+      transform: translate3d(0, 6%, 0) scale(0.9);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translate3d(-4%, -4%, 0) scale(1.1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes rotate-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+
+  @keyframes shine {
+    0%,
+    60% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    100% {
+      transform: translateX(320%) skewX(-20deg);
+    }
+  }
+
+  @keyframes word-up {
+    from {
+      transform: translate3d(0, 108%, 0) rotate(3deg);
+    }
+    to {
+      transform: translate3d(0, 0, 0) rotate(0);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes fade-down {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -18px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes typing-dot {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.4;
+    }
+    30% {
+      transform: translateY(-35%);
+      opacity: 1;
+    }
+  }
+
+  @keyframes scan {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, var(--scan-distance, 100px), 0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0);
+    }
+  }
+}
+
+/* ── Entradas sobre el pliegue (CSS puro: funcionan antes de hidratar) ── */
+
+@utility enter-word {
+  display: inline-block;
+  animation: word-up 1.15s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+
+@utility enter-up {
+  animation: fade-up 1s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+
+@utility enter-down {
+  animation: fade-down 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+
+@utility enter-fade {
+  animation: fade-in 1.2s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0s);
+}
+
+@utility typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@utility animate-scan {
+  animation: scan 3.2s ease-in-out infinite;
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    word-spacing: 0.06em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgb(34 211 238 / 0.28);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    word-spacing: normal;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Scrollbar discreto */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.25) transparent;
+  }
+}
+
+/* ── Utilidades de marca ───────────────────────────────────── */
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(180deg, #ffffff 0%, rgb(248 250 252 / 0.62) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Evita recortar descendentes (g, j, y) con interlineados ajustados */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+@utility text-gradient-accent {
+  background-image: linear-gradient(100deg, #67e8f9 0%, #22d3ee 35%, #818cf8 75%, #6366f1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility mask-radial-fade {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+@utility glass {
+  background-color: rgb(19 27 46 / 0.55);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+@utility noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ── Mockups escalables ────────────────────────────────────────
+   Los mockups se diseñan a un ancho "virtual" (--mockup-w, en px)
+   y escalan con container queries: dentro de .mockup-root, todas
+   las utilidades de espaciado, texto y radios de Tailwind se
+   expresan en unidades del contenedor (cqw). Así se ven nítidos a
+   cualquier tamaño sin JavaScript.                                  */
+
+@utility mockup {
+  container-type: inline-size;
+}
+
+@utility mockup-root {
+  --u: calc(100cqw / var(--mockup-w, 800));
+  --spacing: calc(var(--u) * 4);
+  --text-2xs: calc(var(--u) * 9);
+  --text-xs: calc(var(--u) * 11);
+  --text-sm: calc(var(--u) * 13);
+  --text-base: calc(var(--u) * 15);
+  --text-lg: calc(var(--u) * 18);
+  --text-xl: calc(var(--u) * 21);
+  --text-2xl: calc(var(--u) * 26);
+  --text-3xl: calc(var(--u) * 32);
+  --radius-sm: calc(var(--u) * 4);
+  --radius-md: calc(var(--u) * 6);
+  --radius-lg: calc(var(--u) * 9);
+  --radius-xl: calc(var(--u) * 13);
+  --radius-2xl: calc(var(--u) * 18);
+  --radius-3xl: calc(var(--u) * 26);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+/* ── Transición de idioma ─────────────────────────────────── */
+
+.i18n-fade {
+  transition: opacity 220ms var(--ease-out-expo);
+}
+
+html[data-locale-switching] .i18n-fade,
+html[data-i18n-pending] .i18n-fade {
+  opacity: 0;
+}
+
+/* ── Red de seguridad: contenido visible aunque JS no hidrate ── */
+
+html[data-reveal-fallback] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html[data-reveal-fallback] header nav {
+  background-color: rgb(11 15 25 / 0.85);
+  border-color: var(--color-line);
+}
+
+/* ── Accesibilidad: movimiento reducido ───────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
