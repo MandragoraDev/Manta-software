@@ -169,7 +169,7 @@ function ChatMockup() {
               <Package className="size-4 text-[rgb(var(--pm))]" />
               {t.mockup.stockSynced}
             </p>
-            <span className="size-2 rounded-full bg-success shadow-[0_0_8px_rgb(52_211_153)]" />
+            <span className="size-2 rounded-full bg-success" />
           </div>
           <ul className="mt-3 flex flex-col gap-2.5">
             {stock.map((row) => (
@@ -286,7 +286,7 @@ function AnalyticsMockup() {
                     className={cn(
                       "flex-1 rounded-t-sm",
                       i === 11
-                        ? "bg-gradient-to-t from-[rgb(var(--pm))] to-accent shadow-[0_0_12px_rgb(129_140_248/0.6)]"
+                        ? "bg-gradient-to-t from-[rgb(var(--pm))] to-accent"
                         : "bg-[rgb(var(--pm)/0.35)]",
                     )}
                     style={{ height: `${value}%` }}
@@ -396,9 +396,9 @@ function MobileMockup() {
             />
             <circle cx="40" cy="250" r="7" fill="rgb(251 146 60)" />
             <circle cx="40" cy="250" r="14" fill="rgb(251 146 60)" fillOpacity="0.2" />
-            <circle cx="165" cy="45" r="7" fill="#22D3EE" />
+            <circle cx="165" cy="45" r="7" fill="#ECEAE5" />
           </svg>
-          <span className="absolute left-[42%] top-[50%] flex size-7 items-center justify-center rounded-full bg-[rgb(var(--pm))] text-[#0E1420] shadow-[0_0_16px_rgb(251_146_60/0.8)]">
+          <span className="absolute left-[42%] top-[50%] flex size-7 items-center justify-center rounded-full bg-[rgb(var(--pm))] text-[#0E1420]">
             <Zap className="size-3.5" />
           </span>
         </div>

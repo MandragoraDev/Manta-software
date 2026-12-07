@@ -32,16 +32,13 @@ export function MantaLogo({ className, markOnly = false }: MantaLogoProps) {
 
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <MantaMark
-        strokeWidth={56}
-        className="h-7 w-auto shrink-0 text-accent drop-shadow-[0_0_10px_rgb(34_211_238/0.35)]"
-      />
+      <MantaMark strokeWidth={48} className="h-7 w-auto shrink-0 text-accent" />
       {markOnly ? (
         <span className="sr-only">{siteConfig.name}</span>
       ) : (
         <span className="flex flex-col items-start leading-none">
-          <span className="font-display text-[1.06rem] font-bold tracking-[0.04em] text-accent">MANTA</span>
-          <span className="mt-[3px] pl-px text-[0.52rem] font-medium tracking-[0.38em] text-fg/85">software</span>
+          <span className="font-sans text-[1rem] font-semibold tracking-[0.14em] text-fg">MANTA</span>
+          <span className="mt-[4px] pl-px text-[0.5rem] font-normal tracking-[0.42em] text-muted">software</span>
         </span>
       )}
     </span>

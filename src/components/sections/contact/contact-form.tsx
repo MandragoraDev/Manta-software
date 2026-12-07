@@ -29,10 +29,10 @@ const MESSAGE_MAX = 2000;
 
 const inputClass = (invalid: boolean) =>
   cn(
-    "w-full rounded-xl border bg-canvas/60 px-4 text-[0.95rem] text-fg placeholder:text-subtle transition-[border-color,box-shadow] duration-300 focus-visible:outline-none",
+    "w-full rounded-lg border bg-transparent px-4 text-[0.95rem] text-fg placeholder:text-subtle transition-[border-color,box-shadow] duration-300 focus-visible:outline-none",
     invalid
-      ? "border-danger/60 focus:border-danger focus:shadow-[0_0_0_4px_rgb(251_113_133/0.12)]"
-      : "border-line-strong hover:border-white/20 focus:border-accent/70 focus:shadow-[0_0_0_4px_rgb(34_211_238/0.12)]",
+      ? "border-danger/50 focus:border-danger/80"
+      : "border-line-strong hover:border-white/20 focus:border-white/40",
   );
 
 /** Lee `?plan=` y `?ref=` de la URL para preseleccionar el formulario. */
@@ -83,9 +83,9 @@ function SuccessCheck() {
         cx="40"
         cy="40"
         r="36"
-        fill="rgb(34 211 238 / 0.1)"
-        stroke="#22D3EE"
-        strokeWidth="2.5"
+        fill="none"
+        stroke="rgb(236 234 229 / 0.5)"
+        strokeWidth="1.5"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={{ duration: 0.8, ease: EASE_OUT }}
@@ -93,8 +93,8 @@ function SuccessCheck() {
       <motion.path
         d="M25 41 L36 52 L56 30"
         fill="none"
-        stroke="#22D3EE"
-        strokeWidth="4"
+        stroke="#ECEAE5"
+        strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         initial={{ pathLength: 0 }}
@@ -201,7 +201,7 @@ export function ContactForm() {
               role="status"
             >
               <SuccessCheck />
-              <h2 className="text-gradient mt-8 text-3xl font-semibold sm:text-4xl">{f.successTitle}</h2>
+              <h2 className="mt-8 text-4xl text-fg sm:text-5xl">{f.successTitle}</h2>
               <p className="mt-4 max-w-sm leading-relaxed text-muted">
                 {format(f.successBody, { name: submitted.name.split(" ")[0] ?? submitted.name })}
               </p>
@@ -237,7 +237,7 @@ export function ContactForm() {
               className="flex flex-col gap-6"
             >
               <div>
-                <h2 className="text-gradient text-3xl font-semibold">{f.title}</h2>
+                <h2 className="text-4xl leading-none text-fg">{f.title}</h2>
                 <p className="mt-2 text-muted">{f.subtitle}</p>
               </div>
 
@@ -303,11 +303,11 @@ export function ContactForm() {
                   {serviceOptions.map((option) => (
                     <label key={option} className="relative cursor-pointer">
                       <input type="radio" value={option} className="peer sr-only" {...register("service")} />
-                      <span className="flex h-full flex-col gap-0.5 rounded-xl border border-line-strong bg-canvas/40 p-3.5 pr-9 transition-[border-color,background-color,box-shadow] duration-300 hover:border-white/20 peer-checked:border-accent/60 peer-checked:bg-accent/10 peer-checked:shadow-[0_0_24px_-8px_rgb(34_211_238/0.6)] peer-focus-visible:ring-2 peer-focus-visible:ring-accent">
-                        <span className="text-sm font-semibold text-fg">{f.services[option].title}</span>
+                      <span className="flex h-full flex-col gap-0.5 rounded-lg border border-line-strong p-3.5 pr-9 transition-[border-color,background-color] duration-300 hover:border-white/20 peer-checked:border-fg/60 peer-checked:bg-white/[0.04] peer-focus-visible:ring-1 peer-focus-visible:ring-accent">
+                        <span className="text-sm font-medium text-fg">{f.services[option].title}</span>
                         <span className="text-xs text-muted">{f.services[option].description}</span>
                       </span>
-                      <span className="absolute right-3 top-3 flex size-5 scale-50 items-center justify-center rounded-full bg-accent text-canvas opacity-0 transition-[opacity,transform] duration-300 ease-out-expo peer-checked:scale-100 peer-checked:opacity-100">
+                      <span className="absolute right-3 top-3 flex size-5 scale-50 items-center justify-center rounded-full bg-fg text-canvas opacity-0 transition-[opacity,transform] duration-300 ease-out-expo peer-checked:scale-100 peer-checked:opacity-100">
                         <Check className="size-3" strokeWidth={3} />
                       </span>
                     </label>
@@ -322,7 +322,7 @@ export function ContactForm() {
                   {budgetOptions.map((option) => (
                     <label key={option} className="cursor-pointer">
                       <input type="radio" value={option} className="peer sr-only" {...register("budget")} />
-                      <span className="inline-flex h-10 items-center rounded-full border border-line-strong bg-canvas/40 px-4 font-mono text-xs text-muted transition-[border-color,background-color,color] duration-300 hover:border-white/20 hover:text-fg peer-checked:border-accent peer-checked:bg-accent peer-checked:font-semibold peer-checked:text-canvas peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface">
+                      <span className="inline-flex h-10 items-center rounded-full border border-line-strong px-4 font-mono text-xs text-muted transition-[border-color,background-color,color] duration-300 hover:border-white/20 hover:text-fg peer-checked:border-fg peer-checked:bg-fg peer-checked:text-canvas peer-focus-visible:ring-1 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface">
                         {f.budgets[option]}
                       </span>
                     </label>
@@ -363,12 +363,12 @@ export function ContactForm() {
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
-                    className="flex flex-col gap-3 rounded-2xl border border-danger/30 bg-danger/10 p-4 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-3 rounded-xl border border-danger/30 p-4 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex gap-3">
                       <AlertCircle className="mt-0.5 size-5 shrink-0 text-danger" />
                       <div>
-                        <p className="font-semibold text-fg">{f.errorTitle}</p>
+                        <p className="font-medium text-fg">{f.errorTitle}</p>
                         <p className="text-sm text-muted">{f.errorBody}</p>
                       </div>
                     </div>

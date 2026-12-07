@@ -14,7 +14,7 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
   const baseId = useId();
 
   return (
-    <div className={cn("divide-y divide-line rounded-3xl border border-line bg-surface/40", className)}>
+    <div className={cn("divide-y divide-line border-y border-line", className)}>
       {items.map((item, index) => {
         const isOpen = open === index;
         const buttonId = `${baseId}-button-${index}`;
@@ -28,11 +28,11 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpen(isOpen ? null : index)}
-                className="group flex w-full items-center justify-between gap-6 px-6 py-6 text-left sm:px-8"
+                className="group flex w-full items-center justify-between gap-6 py-6 text-left"
               >
                 <span
                   className={cn(
-                    "text-base font-semibold transition-colors duration-300 sm:text-lg",
+                    "text-base font-medium transition-colors duration-300 sm:text-[1.05rem]",
                     isOpen ? "text-fg" : "text-fg/80 group-hover:text-fg",
                   )}
                 >
@@ -42,7 +42,7 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
                   aria-hidden
                   className={cn(
                     "flex size-8 shrink-0 items-center justify-center rounded-full border transition-[border-color,background-color] duration-300",
-                    isOpen ? "border-accent/50 bg-accent/10 text-accent" : "border-line-strong text-muted",
+                    isOpen ? "border-white/25 text-fg" : "border-line-strong text-subtle",
                   )}
                 >
                   <Plus
@@ -63,7 +63,7 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
                   transition={{ duration: 0.5, ease: EASE_OUT }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-3xl px-6 pb-7 leading-relaxed text-muted sm:px-8">{item.answer}</p>
+                  <p className="max-w-2xl pb-7 leading-relaxed text-muted">{item.answer}</p>
                 </motion.div>
               ) : null}
             </AnimatePresence>

@@ -40,9 +40,9 @@ export function AnimatedManta({
       {gradient ? (
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="794" y2="750" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#67E8F9" />
-            <stop offset="0.55" stopColor="#22D3EE" />
-            <stop offset="1" stopColor="#6366F1" />
+            <stop offset="0" stopColor="#ECEAE5" />
+            <stop offset="0.55" stopColor="#B5CDD1" />
+            <stop offset="1" stopColor="#8FB3BA" />
           </linearGradient>
         </defs>
       ) : null}

@@ -23,13 +23,11 @@ export const es = {
   common: {
     whatsappTooltip: "Hablemos por WhatsApp",
     whatsappAria: "Escríbenos por WhatsApp",
-    available: "Disponible para nuevos proyectos",
     viewCase: "Ver caso",
     delivery: "Entrega",
   },
 
   hero: {
-    badge: "Disponible para nuevos proyectos",
     titleLine1: "Software ágil.",
     titleLine2: "Resultados reales.",
     subtitle:
@@ -40,28 +38,11 @@ export const es = {
   },
 
   mockup: {
-    overview: "Resumen",
     revenue: "Ingresos",
     orders: "Pedidos",
-    conversion: "Conversión",
     aiChats: "Chats con IA",
-    live: "En vivo",
-    salesTrend: "Ventas · últimos 30 días",
-    activity: "Actividad",
-    today: "Hoy",
-    nav: ["Resumen", "Pedidos", "Clientes", "Inventario", "Agente IA", "Ajustes"],
-    events: [
-      "Nuevo pedido #2041",
-      "Pago QR confirmado",
-      "El agente IA cerró una venta",
-      "Deploy v2.4 en producción",
-    ],
     aiQuestion: "¿Tienen stock de la talla M?",
     aiAnswer: "¡Sí! Quedan 12 unidades. ¿Te envío el link de pago QR?",
-    deployTitle: "Deploy exitoso",
-    deployBody: "Producción · hace 38 s",
-    perfLabel: "Rendimiento",
-    cart: "Carrito",
     addToCart: "Agregar",
     payQr: "Pagar con QR",
     paid: "Pago recibido",
@@ -78,13 +59,8 @@ export const es = {
     margin: "Margen",
     topProducts: "Top productos",
     forecast: "Proyección",
-    agentName: "Agente IA",
-    online: "en línea",
   },
 
-  stack: {
-    label: "Stack que dominamos",
-  },
 
   servicesSection: {
     eyebrow: "Servicios",
@@ -101,53 +77,27 @@ export const es = {
     cta: "Ver todos los proyectos",
   },
 
-  process: {
-    eyebrow: "Cómo trabajamos",
-    title: "Un proceso claro, de la idea al lanzamiento.",
-    subtitle:
-      "Sin cajas negras: sabes en qué estamos trabajando cada semana y ves avances reales desde el primer día.",
-    cta: "Empecemos por el descubrimiento",
-    steps: [
-      {
-        title: "Descubrimiento",
-        duration: "Semana 1",
-        description:
-          "Entendemos tu negocio, tus usuarios y tus metas. Definimos alcance, prioridades y métricas de éxito.",
-        deliverables: ["Brief técnico", "Alcance y cronograma", "Propuesta cerrada"],
-      },
-      {
-        title: "Diseño & Arquitectura",
-        duration: "Semanas 1–2",
-        description:
-          "Prototipos interactivos y una arquitectura pensada para escalar. Validas cada pantalla antes de escribir una línea de código.",
-        deliverables: ["Wireframes", "UI en Figma", "Diagrama de arquitectura"],
-      },
-      {
-        title: "Desarrollo Ágil",
-        duration: "Sprints semanales",
-        description:
-          "Construimos en ciclos cortos con demos semanales. Ves el producto crecer y das feedback en tiempo real.",
-        deliverables: ["Demos semanales", "Entorno de pruebas", "QA continuo"],
-      },
-      {
-        title: "Lanzamiento & Escalado",
-        duration: "Continuo",
-        description:
-          "Desplegamos en producción, medimos y optimizamos. Seguimos a tu lado después del lanzamiento.",
-        deliverables: ["Deploy en la nube", "Analíticas", "Soporte y mejoras"],
-      },
-    ],
+  chaos: {
+    before: "Mensajes, notas y planillas sueltas.",
+    after: "Un solo sistema, en orden.",
+    panelTitle: "Pedidos de hoy",
+    panelMeta: "5 nuevos · actualizado ahora",
+    columns: ["Pedido", "Cliente", "Canal", "Total", "Estado"],
+    status: { paid: "Pagado", pending: "Pendiente", shipped: "Enviado", onTheWay: "En camino" },
+    channelStore: "Mostrador",
+    whatsapp: "¡Hola! ¿Tienen la talla M? Quiero 2 🙏",
+    note: "Luis — 3 cajas. ¿Paga el viernes?",
+    instagram: "¿Cuánto cuesta el envío a Sucre?",
+    voice: "Nota de voz",
+    receipt: "comprobante.jpg",
+    qr: "¿Me pasas el QR?",
   },
 
-  metrics: {
-    eyebrow: "Por qué Manta",
-    title: "Ingeniería que se nota en los números.",
-    items: [
-      { label: "Tiempo de carga", description: "Sitios optimizados para Core Web Vitals y SEO." },
-      { label: "Código a medida", description: "Sin plantillas genéricas. Todo el código es tuyo." },
-      { label: "Automatización activa", description: "Agentes IA que venden y responden mientras duermes." },
-      { label: "Soporte bilingüe", description: "Clientes en Latinoamérica y el resto del mundo." },
-    ],
+  situations: {
+    eyebrow: "Situaciones que resolvemos",
+    title: "¿Te suena familiar?",
+    subtitle: "Problemas que vemos cada semana en negocios como el tuyo, y cómo los resolvemos.",
+    cta: "Ver caso",
   },
 
   finalCta: {
@@ -160,16 +110,12 @@ export const es = {
   },
 
   footer: {
-    ctaEyebrow: "Hablemos",
-    ctaTitle: "¿Construimos algo juntos?",
-    ctaButton: "Iniciar proyecto",
     description: "Estudio de desarrollo de software, e-commerce y automatización con IA.",
     navigation: "Navegación",
     contact: "Contacto",
     social: "Redes",
     locationNote: "Trabajando con clientes globales",
     rights: "Todos los derechos reservados.",
-    madeIn: "Diseñado y desarrollado con precisión en Bolivia.",
     backToTop: "Volver arriba",
   },
 

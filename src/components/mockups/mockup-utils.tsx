@@ -72,13 +72,17 @@ export const QR_PATH = buildQrPath();
 export function QrCode({ className }: { className?: string }) {
   return (
     <svg viewBox="-1 -1 27 27" className={className} shapeRendering="crispEdges" aria-hidden>
-      <rect x="-1" y="-1" width="27" height="27" fill="#fff" />
-      <path d={QR_PATH} fill="#0B0F19" />
+      <rect x="-1" y="-1" width="27" height="27" fill="#ECEAE5" />
+      <path d={QR_PATH} fill="#0B0C0F" />
     </svg>
   );
 }
 
-/** Lienzo base para mockups de proyecto (16:10, escala con el contenedor). */
+/**
+ * Lienzo base para mockups de proyecto (16:10, escala con el contenedor).
+ * El color de cada proyecto se atenúa (saturate) para mantener la sobriedad
+ * del sitio; las capturas reales (`cover`) no se ven afectadas.
+ */
 export function MockupFrame({
   accent,
   children,
@@ -92,13 +96,14 @@ export function MockupFrame({
   return (
     <div
       aria-hidden
-      className={cn("mockup relative aspect-[16/10] w-full select-none overflow-hidden bg-[#0A0E18]", className)}
+      className={cn("mockup relative aspect-[16/10] w-full select-none overflow-hidden bg-[#0e0f12]", className)}
       style={{ "--pm": accent } as CSSProperties}
     >
-      <div className="mockup-root relative h-full w-full" style={{ "--mockup-w": 800 } as CSSProperties}>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_15%,rgb(var(--pm)/0.24),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_90%_100%,rgb(99_102_241/0.18),transparent_55%)]" />
-        <div className="bg-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]" />
+      <div
+        className="mockup-root relative h-full w-full [filter:saturate(0.32)_brightness(0.96)]"
+        style={{ "--mockup-w": 800 } as CSSProperties}
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_10%,rgb(255_255_255/0.05),transparent_60%)]" />
         {children}
       </div>
     </div>

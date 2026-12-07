@@ -11,7 +11,6 @@ import type { ServiceOption } from "@/lib/contact-schema";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
 import { Eyebrow } from "@/components/ui/section-heading";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { ProjectVisual } from "@/components/projects/project-visual";
 import { FinalCta } from "@/components/sections/shared/final-cta";
 
@@ -40,10 +39,10 @@ function NarrativeBlock({
     <Reveal>
       <section id={id} className="scroll-mt-32">
         <div className="flex items-center gap-4">
-          <span className="font-mono text-sm text-accent">{String(index).padStart(2, "0")}</span>
-          <span className="h-px flex-1 bg-gradient-to-r from-line-strong to-transparent" />
+          <span className="font-mono text-xs text-subtle">{String(index).padStart(2, "0")}</span>
+          <span className="h-px flex-1 bg-line" />
         </div>
-        <h2 className="text-gradient mt-5 text-3xl font-semibold sm:text-4xl">{title}</h2>
+        <h2 className="mt-6 text-4xl text-fg sm:text-5xl">{title}</h2>
         {subtitle ? <p className="mt-2 text-muted">{subtitle}</p> : null}
         <div className="mt-8">{children}</div>
       </section>
@@ -80,8 +79,7 @@ export function CaseStudy({ slug }: { slug: string }) {
       {/* Hero del proyecto */}
       <section className="relative isolate overflow-hidden pt-32 sm:pt-40">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="bg-grid mask-radial-fade absolute inset-0 opacity-60" />
-          <div className="absolute left-1/2 top-[-18rem] h-[44rem] w-[70rem] -translate-x-1/2 animate-aurora-a rounded-full bg-[radial-gradient(closest-side,rgb(34_211_238/0.17),transparent)]" />
+          <div className="absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_55%_60%_at_30%_0%,rgb(255_255_255/0.04),transparent)]" />
         </div>
 
         <div className="container-page">
@@ -94,16 +92,16 @@ export function CaseStudy({ slug }: { slug: string }) {
           </Link>
 
           <div className="enter-up mt-10 flex flex-wrap items-center gap-3 font-mono text-xs [--d:0.08s]">
-            <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-accent">
+            <span className="rounded-full border border-line-strong px-3 py-1 uppercase tracking-[0.14em] text-muted">
               {t.projectsPage.filters[project.category]}
             </span>
             <span className="text-subtle">{project.year}</span>
           </div>
 
-          <h1 className="enter-up text-gradient mt-5 text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] [--d:0.14s]">
+          <h1 className="enter-up mt-6 text-[clamp(3.2rem,8vw,7rem)] leading-[0.95] text-fg [--d:0.14s]">
             {project.name}
           </h1>
-          <p className="enter-up mt-5 max-w-3xl font-display text-2xl tracking-tight text-fg/80 [--d:0.22s] sm:text-3xl">
+          <p className="enter-up mt-5 max-w-3xl font-display text-2xl italic text-muted [--d:0.22s] sm:text-[2rem]">
             {l(project.title)}
           </p>
           <p className="enter-up mt-6 max-w-2xl text-lg leading-relaxed text-muted [--d:0.3s]">{l(project.summary)}</p>
@@ -139,7 +137,7 @@ export function CaseStudy({ slug }: { slug: string }) {
         </div>
 
         <div className="container-page enter-fade mt-12 [--d:0.55s]">
-          <div className="overflow-hidden rounded-3xl border border-line shadow-[0_50px_120px_-40px_rgb(0_0_0/0.9)]">
+          <div className="overflow-hidden rounded-2xl border border-line">
             <ProjectVisual project={project} priority sizes="100vw" />
           </div>
         </div>
@@ -156,7 +154,7 @@ export function CaseStudy({ slug }: { slug: string }) {
                   href={`#${section.id}`}
                   className="group flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-white/[0.03] hover:text-fg"
                 >
-                  <span className="font-mono text-xs text-subtle group-hover:text-accent">0{i + 1}</span>
+                  <span className="font-mono text-xs text-subtle group-hover:text-fg">0{i + 1}</span>
                   {section.title}
                 </a>
               ))}
@@ -175,8 +173,8 @@ export function CaseStudy({ slug }: { slug: string }) {
               <RevealGroup className="mt-8 grid gap-3 sm:grid-cols-2">
                 {l(project.solutionPoints).map((point) => (
                   <RevealItem key={point}>
-                    <div className="flex h-full gap-3 rounded-2xl border border-line bg-surface/50 p-5">
-                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
+                    <div className="flex h-full gap-3 rounded-xl border border-line p-5">
+                      <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-line-strong text-fg/70">
                         <Check className="size-3.5" strokeWidth={3} />
                       </span>
                       <span className="leading-relaxed text-fg/85">{point}</span>
@@ -195,14 +193,14 @@ export function CaseStudy({ slug }: { slug: string }) {
               <ol className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 {project.stack.map((layer, i) => (
                   <li key={layer.layer.es} className="relative">
-                    <div className="h-full rounded-2xl border border-line bg-surface/60 p-5">
-                      <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-accent">
+                    <div className="h-full rounded-xl border border-line p-5">
+                      <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-subtle">
                         {String(i + 1).padStart(2, "0")} · {l(layer.layer)}
                       </p>
                       <ul className="mt-4 flex flex-col gap-2">
                         {layer.items.map((item) => (
                           <li key={item} className="flex items-center gap-2 text-sm text-fg/85">
-                            <span className="size-1.5 rounded-full bg-accent/70" />
+                            <span className="size-1 rounded-full bg-white/40" />
                             {item}
                           </li>
                         ))}
@@ -211,7 +209,7 @@ export function CaseStudy({ slug }: { slug: string }) {
                     {i < project.stack.length - 1 ? (
                       <span
                         aria-hidden
-                        className="absolute -right-3 top-1/2 z-10 hidden size-6 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-canvas text-accent xl:flex"
+                        className="absolute -right-3 top-1/2 z-10 hidden size-6 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-canvas text-subtle xl:flex"
                       >
                         <ArrowRight className="size-3" />
                       </span>
@@ -222,15 +220,11 @@ export function CaseStudy({ slug }: { slug: string }) {
             </NarrativeBlock>
 
             <NarrativeBlock id="resultados" index={4} title={t.caseStudy.results}>
-              <RevealGroup className="grid gap-4 sm:grid-cols-3">
+              <RevealGroup className="grid border-l border-t border-line sm:grid-cols-3">
                 {project.results.map((result) => (
-                  <RevealItem key={result.value}>
-                    <SpotlightCard className="h-full" innerClassName="p-7">
-                      <p className="text-gradient-accent font-display text-5xl font-semibold tracking-[-0.04em]">
-                        {result.value}
-                      </p>
-                      <p className="mt-3 leading-snug text-muted">{l(result.label)}</p>
-                    </SpotlightCard>
+                  <RevealItem key={result.value} className="border-b border-r border-line p-8">
+                    <p className="text-5xl font-light leading-none tracking-[-0.03em] text-fg">{result.value}</p>
+                    <p className="mt-6 leading-snug text-muted">{l(result.label)}</p>
                   </RevealItem>
                 ))}
               </RevealGroup>
@@ -245,11 +239,11 @@ export function CaseStudy({ slug }: { slug: string }) {
           <Reveal>
             <Link
               href={`/proyectos/${next.slug}`}
-              className="group relative flex flex-col gap-8 overflow-hidden rounded-3xl border border-line bg-surface/40 p-8 transition-colors duration-500 hover:border-line-strong sm:p-12 lg:flex-row lg:items-center"
+              className="group relative flex flex-col gap-8 overflow-hidden rounded-2xl border border-line p-8 transition-colors duration-500 hover:border-line-strong sm:p-12 lg:flex-row lg:items-center"
             >
               <div className="flex-1">
                 <Eyebrow>{t.caseStudy.next}</Eyebrow>
-                <p className="text-gradient mt-5 font-display text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">
+                <p className="mt-6 font-display text-5xl text-fg sm:text-7xl">
                   {next.name}
                 </p>
                 <p className="mt-3 max-w-md text-muted">{l(next.title)}</p>
@@ -262,7 +256,7 @@ export function CaseStudy({ slug }: { slug: string }) {
               </div>
               <span
                 className={cn(
-                  "absolute right-8 top-8 flex size-12 items-center justify-center rounded-full border border-line-strong text-fg transition-[background-color,color,transform] duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-accent group-hover:text-canvas",
+                  "absolute right-8 top-8 flex size-12 items-center justify-center rounded-full border border-line-strong text-fg transition-[background-color,color,transform] duration-500 ease-out-expo group-hover:border-fg group-hover:bg-fg group-hover:text-canvas",
                 )}
               >
                 <ArrowUpRight className="size-5" />

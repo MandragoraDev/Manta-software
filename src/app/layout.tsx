@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
@@ -11,21 +11,26 @@ import { Navbar } from "@/components/layout/navbar";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 
-const spaceGrotesk = Space_Grotesk({
+/** Títulos: serif editorial, sobria y elegante. */
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+/** Texto e interfaz. */
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+/** Etiquetas y detalles técnicos. */
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -77,7 +82,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0F19",
+  themeColor: "#0B0C0F",
   colorScheme: "dark",
 };
 
@@ -102,7 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={cn(spaceGrotesk.variable, jakarta.variable, jetbrains.variable, "antialiased")}
+      className={cn(instrumentSerif.variable, geist.variable, geistMono.variable, "antialiased")}
       suppressHydrationWarning
     >
       <head>

@@ -10,14 +10,14 @@ type RevealProps = HTMLMotionProps<"div"> & {
 };
 
 /** Aparece con fade + desplazamiento al entrar en pantalla (una sola vez). */
-export function Reveal({ delay = 0, y = 24, amount = 0.2, children, ...rest }: RevealProps) {
+export function Reveal({ delay = 0, y = 16, amount = 0.2, children, ...rest }: RevealProps) {
   return (
     <motion.div
       data-reveal=""
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}
-      transition={{ duration: 0.9, ease: EASE_OUT, delay }}
+      transition={{ duration: 1.1, ease: EASE_OUT, delay }}
       {...rest}
     >
       {children}

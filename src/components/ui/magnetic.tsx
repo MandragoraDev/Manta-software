@@ -12,7 +12,7 @@ type MagneticProps = {
 };
 
 /** Envuelve un elemento para que "persiga" suavemente al cursor (solo mouse). */
-export function Magnetic({ children, className, strength = 0.28 }: MagneticProps) {
+export function Magnetic({ children, className, strength = 0.14 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);

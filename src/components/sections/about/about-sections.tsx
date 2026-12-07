@@ -25,18 +25,8 @@ export function AboutHeader() {
       title={t.aboutPage.title}
       subtitle={t.aboutPage.subtitle}
       aside={
-        <div className="relative mx-auto w-full max-w-md">
-          <div
-            aria-hidden
-            className="absolute inset-[10%] rounded-full bg-[radial-gradient(closest-side,rgb(34_211_238/0.22),transparent)]"
-          />
-          <AnimatedManta
-            gradient
-            strokeWidth={16}
-            duration={3}
-            delay={0.4}
-            className="relative w-full"
-          />
+        <div className="relative mx-auto w-full max-w-sm text-fg/55">
+          <AnimatedManta strokeWidth={7} duration={3.6} delay={0.4} className="w-full" />
         </div>
       }
     />
@@ -69,11 +59,11 @@ export function Manifesto() {
   const words = t.aboutPage.manifesto.split(" ");
 
   return (
-    <section className="container-page py-24 sm:py-36">
+    <section className="container-page border-t border-line py-28 sm:py-40">
       <Eyebrow>{t.aboutPage.manifestoEyebrow}</Eyebrow>
       <p
         ref={ref}
-        className="mt-10 max-w-5xl font-display text-[clamp(1.75rem,3.6vw,3.25rem)] font-medium leading-[1.18] tracking-[-0.03em] text-fg"
+        className="mt-12 max-w-5xl font-display text-[clamp(2rem,4.2vw,3.75rem)] leading-[1.14] text-fg"
       >
         {words.map((word, i) => (
           <ScrollWord key={`${word}-${i}`} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
@@ -92,20 +82,20 @@ const traitIcons = [Zap, Waves, Crosshair];
 export function NameMeaning() {
   const { t } = useI18n();
   return (
-    <section className="relative border-y border-line bg-canvas-raised/40 py-24 sm:py-32">
+    <section className="relative border-y border-line py-28 sm:py-36">
       <div className="container-page grid gap-14 lg:grid-cols-2 lg:gap-20">
         <SectionHeading eyebrow={t.aboutPage.nameEyebrow} title={t.aboutPage.nameTitle} subtitle={t.aboutPage.nameBody} />
-        <RevealGroup className="flex flex-col gap-4" stagger={0.1}>
+        <RevealGroup className="flex flex-col gap-3" stagger={0.1}>
           {t.aboutPage.traits.map((trait, i) => {
             const Icon = traitIcons[i] ?? Zap;
             return (
               <RevealItem key={trait.title}>
                 <SpotlightCard innerClassName="flex items-start gap-5 p-6 sm:p-7">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-accent/30 bg-accent/10 text-accent">
-                    <Icon className="size-5" />
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line-strong text-fg/75">
+                    <Icon className="size-[18px]" />
                   </span>
                   <div>
-                    <h3 className="text-xl font-semibold text-fg">{trait.title}</h3>
+                    <h3 className="text-lg text-fg">{trait.title}</h3>
                     <p className="mt-1.5 leading-relaxed text-muted">{trait.description}</p>
                   </div>
                 </SpotlightCard>
@@ -125,21 +115,21 @@ const principleIcons = [Code2, Gauge, MessagesSquare, TrendingUp];
 export function Principles() {
   const { t } = useI18n();
   return (
-    <section className="container-page py-24 sm:py-32">
+    <section className="container-page py-28 sm:py-36">
       <SectionHeading eyebrow={t.aboutPage.principlesEyebrow} title={t.aboutPage.principlesTitle} />
-      <RevealGroup className="mt-14 grid gap-4 sm:grid-cols-2" stagger={0.1}>
+      <RevealGroup className="mt-16 grid gap-3 sm:grid-cols-2" stagger={0.1}>
         {t.aboutPage.principles.map((principle, i) => {
           const Icon = principleIcons[i] ?? Code2;
           return (
             <RevealItem key={principle.title}>
               <SpotlightCard className="h-full" innerClassName="p-8 sm:p-10">
                 <div className="flex items-center justify-between">
-                  <span className="flex size-12 items-center justify-center rounded-2xl border border-line-strong bg-white/[0.04] text-accent">
-                    <Icon className="size-5" />
+                  <span className="flex size-10 items-center justify-center rounded-lg border border-line-strong text-fg/75">
+                    <Icon className="size-[18px]" />
                   </span>
-                  <span className="font-mono text-sm text-subtle">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-xs text-subtle">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <h3 className="mt-10 text-2xl font-semibold text-fg sm:text-3xl">{principle.title}</h3>
+                <h3 className="mt-12 font-display text-[2.1rem] font-normal leading-[1.05] text-fg">{principle.title}</h3>
                 <p className="mt-3 max-w-md leading-relaxed text-muted">{principle.description}</p>
               </SpotlightCard>
             </RevealItem>
@@ -165,9 +155,8 @@ function Avatar({ member }: { member: TeamMember }) {
     );
   }
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_30%_20%,rgb(34_211_238/0.3),transparent_60%),radial-gradient(ellipse_at_80%_90%,rgb(99_102_241/0.35),transparent_60%)]">
-      <div className="bg-grid absolute inset-0 opacity-40" />
-      <MantaMark strokeWidth={18} className="relative w-1/2 text-accent/80 drop-shadow-[0_0_20px_rgb(34_211_238/0.5)]" />
+    <div className="absolute inset-0 flex items-center justify-center bg-surface-raised">
+      <MantaMark strokeWidth={10} className="w-2/5 text-fg/25" />
     </div>
   );
 }
@@ -178,20 +167,16 @@ export function Team() {
   const members = [...siteConfig.team].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
 
   return (
-    <section className="relative py-24 sm:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-1/4 -z-10 h-[36rem] bg-[radial-gradient(ellipse_at_center,rgb(34_211_238/0.08),transparent_65%)]"
-      />
+    <section className="relative border-t border-line py-28 sm:py-36">
       <div className="container-page">
         <SectionHeading eyebrow={t.aboutPage.teamEyebrow} title={t.aboutPage.teamTitle} subtitle={t.aboutPage.teamSubtitle} />
-        <RevealGroup className="mt-14 grid gap-4 lg:grid-cols-5" stagger={0.12}>
+        <RevealGroup className="mt-16 grid gap-3 lg:grid-cols-5" stagger={0.12}>
           {members.map((member, i) => {
             const featured = Boolean(member.featured);
             return (
               <RevealItem key={`${member.name}-${i}`} className={featured ? "lg:col-span-3" : "lg:col-span-2"}>
                 <SpotlightCard
-                  className={cn("h-full", featured && "bg-accent/30")}
+                  className={cn("h-full", featured && "bg-white/20")}
                   innerClassName={cn("flex flex-col sm:flex-row", !featured && "lg:flex-col")}
                 >
                   <div
@@ -203,8 +188,8 @@ export function Team() {
                     <Avatar member={member} />
                   </div>
                   <div className={cn("flex flex-1 flex-col gap-3", featured ? "p-8 sm:p-10" : "p-7 sm:p-8")}>
-                    <p className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-accent">{l(member.role)}</p>
-                    <h3 className={cn("font-semibold text-fg", featured ? "text-3xl sm:text-4xl" : "text-2xl")}>
+                    <p className="font-mono text-[0.64rem] uppercase tracking-[0.16em] text-subtle">{l(member.role)}</p>
+                    <h3 className={cn("font-display font-normal text-fg", featured ? "text-4xl sm:text-5xl" : "text-[2rem]")}>
                       {member.name}
                     </h3>
                     <p className={cn("leading-relaxed text-muted", featured && "text-lg")}>{l(member.bio)}</p>
@@ -215,7 +200,7 @@ export function Team() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`LinkedIn — ${member.name}`}
-                          className="flex size-10 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-accent/40 hover:text-accent"
+                          className="flex size-9 items-center justify-center rounded-lg border border-line text-subtle transition-colors hover:border-white/20 hover:text-fg"
                         >
                           <LinkedInIcon className="size-4" />
                         </a>
@@ -226,7 +211,7 @@ export function Team() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`GitHub — ${member.name}`}
-                          className="flex size-10 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-accent/40 hover:text-accent"
+                          className="flex size-9 items-center justify-center rounded-lg border border-line text-subtle transition-colors hover:border-white/20 hover:text-fg"
                         >
                           <GitHubIcon className="size-4" />
                         </a>
@@ -249,15 +234,15 @@ export function WhyUs() {
   const { t } = useI18n();
   const headers = t.aboutPage.compareHeaders;
   return (
-    <section className="container-page py-24 sm:py-32">
+    <section className="container-page border-t border-line py-28 sm:py-36">
       <SectionHeading eyebrow={t.aboutPage.compareEyebrow} title={t.aboutPage.compareTitle} />
-      <Reveal className="mt-14 overflow-hidden rounded-3xl border border-line bg-surface/40">
+      <Reveal className="mt-16 overflow-hidden rounded-2xl border border-line">
         <div className="hidden grid-cols-[1fr_1.2fr_1.2fr] border-b border-line md:grid">
           <span className="px-7 py-5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-subtle">{headers.aspect}</span>
           <span className="px-7 py-5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-subtle">
             {headers.traditional}
           </span>
-          <span className="flex items-center gap-2 bg-accent/[0.06] px-7 py-5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-accent">
+          <span className="flex items-center gap-2 bg-white/[0.03] px-7 py-5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-fg/80">
             <MantaMark strokeWidth={70} className="h-3.5 w-auto" />
             {headers.manta}
           </span>
@@ -268,9 +253,9 @@ export function WhyUs() {
               key={row.aspect}
               className="grid border-b border-line/70 last:border-b-0 md:grid-cols-[1fr_1.2fr_1.2fr]"
             >
-              <span className="px-7 pb-2 pt-6 font-semibold text-fg md:py-5">{row.aspect}</span>
+              <span className="px-7 pb-2 pt-6 font-medium text-fg md:py-5">{row.aspect}</span>
               <span className="flex items-start gap-3 px-7 py-2 text-muted md:py-5">
-                <X className="mt-0.5 size-4 shrink-0 text-danger/70" aria-hidden />
+                <X className="mt-0.5 size-4 shrink-0 text-subtle" aria-hidden />
                 <span>
                   <span className="sr-only">{headers.traditional}: </span>
                   {row.traditional}
@@ -278,10 +263,10 @@ export function WhyUs() {
               </span>
               <span
                 className={cn(
-                  "flex items-start gap-3 px-7 pb-6 pt-2 text-fg md:bg-accent/[0.04] md:py-5",
+                  "flex items-start gap-3 px-7 pb-6 pt-2 text-fg md:bg-white/[0.02] md:py-5",
                 )}
               >
-                <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+                <Check className="mt-0.5 size-4 shrink-0 text-fg/60" aria-hidden />
                 <span>
                   <span className="sr-only">{headers.manta}: </span>
                   {row.manta}

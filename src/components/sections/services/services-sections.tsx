@@ -52,9 +52,9 @@ export function ServicesHeader() {
           return (
             <li
               key={perk}
-              className="flex items-center gap-2.5 rounded-full border border-line bg-white/[0.03] px-4 py-2 text-sm text-fg/85 backdrop-blur-md"
+              className="flex items-center gap-2.5 rounded-full border border-line px-4 py-2 text-sm text-fg/80"
             >
-              <Icon className="size-4 text-accent" />
+              <Icon className="size-4 text-subtle" />
               {perk}
             </li>
           );
@@ -72,24 +72,9 @@ const planIcons: Record<PlanId, ComponentType<{ className?: string }>> = {
   scale: Bot,
 };
 
-/** Borde con luz giratoria (cónica) para el plan recomendado. */
-function GlowBorder({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative isolate h-full overflow-hidden rounded-3xl p-px shadow-[0_0_90px_-25px_rgb(34_211_238/0.65)]">
-      <div aria-hidden className="absolute inset-0 -z-20 bg-accent/25" />
-      <div
-        aria-hidden
-        className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[220%] -translate-x-1/2 -translate-y-1/2 animate-spin-slow bg-[conic-gradient(from_0deg,transparent_0deg,#22d3ee_40deg,transparent_100deg,transparent_180deg,#6366f1_220deg,transparent_280deg)]"
-      />
-      <div className="relative h-full rounded-[calc(1.5rem-1px)] bg-surface">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-64 rounded-t-[inherit] bg-[radial-gradient(ellipse_at_top,rgb(34_211_238/0.16),transparent_70%)]"
-        />
-        <div className="relative h-full">{children}</div>
-      </div>
-    </div>
-  );
+/** Plan recomendado: mismo lenguaje, con un borde y un fondo apenas más presentes. */
+function FeaturedFrame({ children }: { children: ReactNode }) {
+  return <div className="h-full rounded-2xl border border-white/20 bg-surface-raised">{children}</div>;
 }
 
 function PlanCard({ plan }: { plan: Plan }) {
@@ -101,30 +86,25 @@ function PlanCard({ plan }: { plan: Plan }) {
     <div className="flex h-full flex-col p-7 sm:p-9">
       <div className="flex items-center justify-between gap-3">
         <span className="flex items-center gap-3">
-          <span
-            className={cn(
-              "flex size-11 items-center justify-center rounded-xl border",
-              plan.highlighted ? "border-accent/40 bg-accent/15 text-accent" : "border-line-strong bg-white/[0.04] text-accent",
-            )}
-          >
-            <Icon className="size-5" />
+          <span className="flex size-10 items-center justify-center rounded-lg border border-line-strong text-fg/75">
+            <Icon className="size-[18px]" />
           </span>
-          <span className="font-display text-2xl font-semibold tracking-tight text-fg">{plan.name}</span>
+          <span className="font-display text-[2rem] leading-none text-fg">{plan.name}</span>
         </span>
         {plan.highlighted ? (
-          <span className="rounded-full bg-accent px-3 py-1 font-mono text-[0.66rem] font-semibold uppercase tracking-wider text-canvas">
+          <span className="rounded-full border border-white/20 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-fg/80">
             {t.servicesPage.popular}
           </span>
         ) : null}
       </div>
 
-      <p className="mt-6 text-lg font-semibold text-fg">{l(plan.tagline)}</p>
+      <p className="mt-7 font-medium text-fg">{l(plan.tagline)}</p>
       <p className="mt-2 leading-relaxed text-muted">{l(plan.description)}</p>
 
       {showRanges ? (
-        <div className="mt-7">
-          <p className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-subtle">{t.servicesPage.referential}</p>
-          <p className="mt-1.5 font-display text-3xl font-semibold tracking-[-0.03em] text-fg">{l(ranges[plan.id])}</p>
+        <div className="mt-8">
+          <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-subtle">{t.servicesPage.referential}</p>
+          <p className="mt-2 font-display text-[2.1rem] leading-none text-fg">{l(ranges[plan.id])}</p>
         </div>
       ) : null}
 
@@ -141,42 +121,44 @@ function PlanCard({ plan }: { plan: Plan }) {
 
       <ul className="flex flex-col gap-3.5">
         {l(plan.features).map((feature) => (
-          <li key={feature} className="flex gap-3 text-[0.95rem] leading-snug text-fg/85">
-            <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
-              <Check className="size-3" strokeWidth={3} />
-            </span>
+          <li key={feature} className="flex gap-3 text-[0.94rem] leading-snug text-fg/85">
+            <Check className="mt-0.5 size-4 shrink-0 text-fg/45" />
             {feature}
           </li>
         ))}
       </ul>
 
       <div className="mt-auto pt-8">
-        <p className="flex items-center gap-3 rounded-xl border border-line bg-white/[0.02] px-4 py-3 font-mono text-xs text-muted">
-          <Clock className="size-4 shrink-0 text-accent" />
+        <p className="flex items-center gap-3 border-t border-line pt-5 font-mono text-xs text-subtle">
+          <Clock className="size-4 shrink-0" />
           <span className="flex flex-col gap-0.5">
             {t.servicesPage.deliveryLabel}
-            <span className="text-fg">{l(plan.delivery)}</span>
+            <span className="text-fg/85">{l(plan.delivery)}</span>
           </span>
         </p>
       </div>
     </div>
   );
 
-  return plan.highlighted ? <GlowBorder>{body}</GlowBorder> : <SpotlightCard className="h-full">{body}</SpotlightCard>;
+  return plan.highlighted ? (
+    <FeaturedFrame>{body}</FeaturedFrame>
+  ) : (
+    <SpotlightCard className="h-full">{body}</SpotlightCard>
+  );
 }
 
 export function Pricing() {
   const { t } = useI18n();
   return (
-    <section id="paquetes" className="container-page scroll-mt-28 py-16 sm:py-24">
+    <section id="paquetes" className="container-page scroll-mt-28 py-20 sm:py-28">
       <SectionHeading
         eyebrow={t.servicesPage.plansEyebrow}
         title={t.servicesPage.plansTitle}
         subtitle={t.servicesPage.plansSubtitle}
       />
-      <RevealGroup className="mt-14 grid gap-4 lg:grid-cols-3" stagger={0.12}>
+      <RevealGroup className="mt-16 grid gap-3 lg:grid-cols-3" stagger={0.12}>
         {plans.map((plan) => (
-          <RevealItem key={plan.id} className={cn(plan.highlighted && "lg:-my-4")}>
+          <RevealItem key={plan.id}>
             <PlanCard plan={plan} />
           </RevealItem>
         ))}
@@ -196,7 +178,7 @@ function Cell({ value }: { value: ComparisonValue }) {
   const { t, l } = useI18n();
   if (value === true) {
     return (
-      <span className="inline-flex size-6 items-center justify-center rounded-full bg-accent/15 text-accent">
+      <span className="inline-flex size-6 items-center justify-center text-fg/80">
         <Check className="size-3.5" strokeWidth={3} aria-hidden />
         <span className="sr-only">{t.servicesPage.included}</span>
       </span>
@@ -219,9 +201,9 @@ export function ComparisonTable() {
   const rows = expanded ? comparison : comparison.slice(0, COLLAPSED_ROWS);
 
   return (
-    <section className="container-page py-16 sm:py-24">
+    <section className="container-page py-20 sm:py-28">
       <SectionHeading eyebrow={t.servicesPage.comparisonEyebrow} title={t.servicesPage.comparisonTitle} />
-      <Reveal className="mt-12 overflow-hidden rounded-3xl border border-line bg-surface/40">
+      <Reveal className="mt-14 overflow-hidden rounded-2xl border border-line">
         <div className="overflow-x-auto" data-lenis-prevent-horizontal>
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <thead>
@@ -234,8 +216,8 @@ export function ComparisonTable() {
                     key={plan.id}
                     scope="col"
                     className={cn(
-                      "px-6 py-5 text-center font-display text-lg font-semibold",
-                      plan.highlighted ? "bg-accent/[0.06] text-accent" : "text-fg",
+                      "px-6 py-5 text-center font-display text-2xl font-normal",
+                      plan.highlighted ? "bg-white/[0.03] text-fg" : "text-fg/80",
                     )}
                   >
                     {plan.name}
@@ -258,7 +240,7 @@ export function ComparisonTable() {
                       {l(row.label)}
                     </th>
                     {row.values.map((value, j) => (
-                      <td key={j} className={cn("px-6 py-4 text-center", plans[j]?.highlighted && "bg-accent/[0.04]")}>
+                      <td key={j} className={cn("px-6 py-4 text-center", plans[j]?.highlighted && "bg-white/[0.025]")}>
                         <Cell value={value} />
                       </td>
                     ))}
@@ -294,22 +276,22 @@ const addonIcons: Record<AddonId, ComponentType<{ className?: string }>> = {
 export function Addons() {
   const { t, l } = useI18n();
   return (
-    <section className="container-page py-16 sm:py-24">
+    <section className="container-page py-20 sm:py-28">
       <SectionHeading
         eyebrow={t.servicesPage.addonsEyebrow}
         title={t.servicesPage.addonsTitle}
         subtitle={t.servicesPage.addonsSubtitle}
       />
-      <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
+      <RevealGroup className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
         {addons.map((addon) => {
           const Icon = addonIcons[addon.id];
           return (
             <RevealItem key={addon.id}>
               <SpotlightCard className="h-full" innerClassName="p-7">
-                <span className="flex size-11 items-center justify-center rounded-xl border border-line-strong bg-white/[0.04] text-accent">
+                <span className="flex size-10 items-center justify-center rounded-lg border border-line-strong text-fg/75">
                   <Icon className="size-5" />
                 </span>
-                <h3 className="mt-6 text-xl font-semibold text-fg">{l(addon.title)}</h3>
+                <h3 className="mt-7 text-lg text-fg">{l(addon.title)}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{l(addon.description)}</p>
               </SpotlightCard>
             </RevealItem>
@@ -327,7 +309,7 @@ export function Faq() {
   const items = faq.map((item) => ({ question: l(item.question), answer: l(item.answer) }));
 
   return (
-    <section className="container-page py-16 sm:py-24">
+    <section className="container-page py-20 sm:py-28">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading eyebrow={t.servicesPage.faqEyebrow} title={t.servicesPage.faqTitle} />
@@ -338,7 +320,7 @@ export function Faq() {
                 href={whatsappLink(l(siteConfig.whatsapp.message))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-accent underline-offset-4 hover:underline"
+                className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg"
               >
                 {t.servicesPage.faqCtaLink} →
               </a>

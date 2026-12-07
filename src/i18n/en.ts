@@ -19,13 +19,11 @@ export const en: Dictionary = {
   common: {
     whatsappTooltip: "Let's talk on WhatsApp",
     whatsappAria: "Message us on WhatsApp",
-    available: "Available for new projects",
     viewCase: "View case",
     delivery: "Delivery",
   },
 
   hero: {
-    badge: "Available for new projects",
     titleLine1: "Agile software.",
     titleLine2: "Real results.",
     subtitle:
@@ -36,23 +34,11 @@ export const en: Dictionary = {
   },
 
   mockup: {
-    overview: "Overview",
     revenue: "Revenue",
     orders: "Orders",
-    conversion: "Conversion",
     aiChats: "AI chats",
-    live: "Live",
-    salesTrend: "Sales · last 30 days",
-    activity: "Activity",
-    today: "Today",
-    nav: ["Overview", "Orders", "Customers", "Inventory", "AI Agent", "Settings"],
-    events: ["New order #2041", "QR payment confirmed", "AI agent closed a sale", "Deploy v2.4 to production"],
     aiQuestion: "Do you have size M in stock?",
     aiAnswer: "Yes! 12 units left. Want me to send you the QR payment link?",
-    deployTitle: "Deploy succeeded",
-    deployBody: "Production · 38 s ago",
-    perfLabel: "Performance",
-    cart: "Cart",
     addToCart: "Add",
     payQr: "Pay with QR",
     paid: "Payment received",
@@ -69,13 +55,8 @@ export const en: Dictionary = {
     margin: "Margin",
     topProducts: "Top products",
     forecast: "Forecast",
-    agentName: "AI Agent",
-    online: "online",
   },
 
-  stack: {
-    label: "Our stack",
-  },
 
   servicesSection: {
     eyebrow: "Services",
@@ -92,53 +73,27 @@ export const en: Dictionary = {
     cta: "View all projects",
   },
 
-  process: {
-    eyebrow: "How we work",
-    title: "A clear process, from idea to launch.",
-    subtitle:
-      "No black boxes: you know what we're working on every week and see real progress from day one.",
-    cta: "Let's start with discovery",
-    steps: [
-      {
-        title: "Discovery",
-        duration: "Week 1",
-        description:
-          "We learn your business, your users and your goals. We define scope, priorities and success metrics.",
-        deliverables: ["Technical brief", "Scope & timeline", "Fixed proposal"],
-      },
-      {
-        title: "Design & Architecture",
-        duration: "Weeks 1–2",
-        description:
-          "Interactive prototypes and an architecture built to scale. You validate every screen before we write a line of code.",
-        deliverables: ["Wireframes", "Figma UI", "Architecture diagram"],
-      },
-      {
-        title: "Agile Development",
-        duration: "Weekly sprints",
-        description:
-          "We build in short cycles with weekly demos. You watch the product grow and give feedback in real time.",
-        deliverables: ["Weekly demos", "Staging environment", "Continuous QA"],
-      },
-      {
-        title: "Launch & Scale",
-        duration: "Ongoing",
-        description:
-          "We ship to production, measure and optimize. And we stay by your side after launch.",
-        deliverables: ["Cloud deployment", "Analytics", "Support & improvements"],
-      },
-    ],
+  chaos: {
+    before: "Loose messages, notes and spreadsheets.",
+    after: "One single system, in order.",
+    panelTitle: "Today's orders",
+    panelMeta: "5 new · updated just now",
+    columns: ["Order", "Customer", "Channel", "Total", "Status"],
+    status: { paid: "Paid", pending: "Pending", shipped: "Shipped", onTheWay: "On the way" },
+    channelStore: "In store",
+    whatsapp: "Hi! Do you have size M? I'd like 2 🙏",
+    note: "Luis — 3 boxes. Pays on Friday?",
+    instagram: "How much is shipping to Sucre?",
+    voice: "Voice note",
+    receipt: "receipt.jpg",
+    qr: "Can you send me the QR?",
   },
 
-  metrics: {
-    eyebrow: "Why Manta",
-    title: "Engineering you can see in the numbers.",
-    items: [
-      { label: "Load time", description: "Sites optimized for Core Web Vitals and SEO." },
-      { label: "Custom code", description: "No generic templates. You own all the code." },
-      { label: "Always-on automation", description: "AI agents that sell and reply while you sleep." },
-      { label: "Bilingual support", description: "Clients across Latin America and the world." },
-    ],
+  situations: {
+    eyebrow: "Problems we solve",
+    title: "Sound familiar?",
+    subtitle: "Problems we see every week in businesses like yours, and how we solve them.",
+    cta: "View case",
   },
 
   finalCta: {
@@ -151,16 +106,12 @@ export const en: Dictionary = {
   },
 
   footer: {
-    ctaEyebrow: "Let's talk",
-    ctaTitle: "Shall we build something together?",
-    ctaButton: "Start a project",
     description: "A software development, e-commerce and AI automation studio.",
     navigation: "Navigation",
     contact: "Contact",
     social: "Social",
     locationNote: "Working with clients worldwide",
     rights: "All rights reserved.",
-    madeIn: "Designed and engineered with precision in Bolivia.",
     backToTop: "Back to top",
   },
 

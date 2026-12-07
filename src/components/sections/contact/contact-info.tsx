@@ -74,7 +74,7 @@ function CopyEmailButton() {
       onClick={copy}
       className={cn(
         "relative inline-flex h-10 min-w-[9.5rem] items-center justify-center overflow-hidden rounded-full border px-4 text-sm font-medium transition-colors duration-300",
-        copied ? "border-success/40 bg-success/10 text-success" : "border-line-strong text-fg hover:bg-white/[0.05]",
+        copied ? "border-success/40 text-success" : "border-line-strong text-fg hover:bg-white/[0.04]",
       )}
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -105,13 +105,13 @@ export function ContactInfo() {
   return (
     <RevealGroup className="flex flex-col gap-4" stagger={0.08}>
       <RevealItem>
-        <SpotlightCard glow="37 211 102" innerClassName="p-7 sm:p-8">
+        <SpotlightCard innerClassName="p-7 sm:p-8">
           <div className="flex items-start gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-whatsapp/15 text-whatsapp">
-              <WhatsAppIcon className="size-6" />
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line-strong text-fg/75">
+              <WhatsAppIcon className="size-[18px]" />
             </span>
             <div>
-              <h2 className="font-sans text-lg font-semibold tracking-normal text-fg">{c.whatsappTitle}</h2>
+              <h2 className="font-sans text-base font-medium tracking-normal text-fg">{c.whatsappTitle}</h2>
               <p className="mt-1 text-muted">{c.whatsappBody}</p>
             </div>
           </div>
@@ -132,14 +132,14 @@ export function ContactInfo() {
       <RevealItem>
         <SpotlightCard innerClassName="p-7 sm:p-8">
           <div className="flex items-start gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-              <Mail className="size-5" />
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line-strong text-fg/75">
+              <Mail className="size-[18px]" />
             </span>
             <div className="min-w-0">
-              <h2 className="font-sans text-lg font-semibold tracking-normal text-fg">{c.emailTitle}</h2>
+              <h2 className="font-sans text-base font-medium tracking-normal text-fg">{c.emailTitle}</h2>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="mt-1 block break-all text-muted transition-colors hover:text-accent"
+                className="mt-1 block break-all text-muted transition-colors hover:text-fg"
               >
                 {siteConfig.email}
               </a>
@@ -152,7 +152,7 @@ export function ContactInfo() {
       </RevealItem>
 
       <RevealItem>
-        <div className="rounded-3xl border border-line bg-surface/40 p-7 sm:p-8">
+        <div className="rounded-2xl border border-line p-7 sm:p-8">
           <h2 className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-subtle">{c.socialTitle}</h2>
           <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {socialOrder.map((id) => {
@@ -164,16 +164,16 @@ export function ContactInfo() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 rounded-2xl border border-line bg-white/[0.02] p-3 transition-[border-color,background-color] duration-300 hover:border-accent/40 hover:bg-accent/[0.06]"
+                    className="group flex items-center gap-3 rounded-xl border border-line p-3 transition-[border-color,background-color] duration-300 hover:border-white/20 hover:bg-white/[0.02]"
                   >
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.05] text-fg transition-colors group-hover:text-accent">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg text-fg/70 transition-colors group-hover:text-fg">
                       <Icon className="size-[18px]" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-medium text-fg">{label}</span>
                       <span className="block truncate font-mono text-[0.68rem] text-subtle">{socialHandle(url)}</span>
                     </span>
-                    <ArrowUpRight className="size-4 shrink-0 text-subtle transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                    <ArrowUpRight className="size-4 shrink-0 text-subtle transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg" />
                   </a>
                 </li>
               );
@@ -183,23 +183,27 @@ export function ContactInfo() {
       </RevealItem>
 
       <RevealItem>
-        <div className="flex flex-col gap-5 rounded-3xl border border-line bg-surface/40 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div className="rounded-2xl border border-line p-7 sm:p-8">
           <div className="flex items-start gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/[0.05] text-accent">
-              <Clock className="size-5" />
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line-strong text-fg/75">
+              <Clock className="size-[18px]" />
             </span>
             <div>
-              <h2 className="font-sans text-lg font-semibold tracking-normal text-fg">{c.hoursTitle}</h2>
+              <h2 className="font-sans text-base font-medium tracking-normal text-fg">{c.hoursTitle}</h2>
               <p className="mt-1 text-muted">{c.hours}</p>
-              <p className="font-mono text-xs text-subtle">{c.timezone}</p>
+              <p className="mt-0.5 font-mono text-xs text-subtle">{c.timezone}</p>
             </div>
           </div>
-          <div className="rounded-2xl border border-line bg-canvas/50 px-4 py-3 sm:text-right">
-            <p className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-subtle">{c.localTime}</p>
-            <p className="mt-1 font-display text-2xl font-semibold tabular-nums text-fg">{clock?.time ?? "--:--"}</p>
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-line pt-5">
+            <div>
+              <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-subtle">{c.localTime}</p>
+              <p className="mt-2 text-3xl font-light leading-none tabular-nums tracking-[-0.02em] text-fg">
+                {clock?.time ?? "--:--"}
+              </p>
+            </div>
             {clock ? (
-              <p className={cn("mt-1 flex items-center gap-1.5 text-xs sm:justify-end", clock.isOpen ? "text-success" : "text-muted")}>
-                <span className={cn("size-1.5 rounded-full", clock.isOpen ? "bg-success" : "bg-subtle")} />
+              <p className={cn("flex items-center gap-2 text-xs", clock.isOpen ? "text-success" : "text-muted")}>
+                <span className={cn("size-1.5 shrink-0 rounded-full", clock.isOpen ? "bg-success" : "bg-subtle")} />
                 {clock.isOpen ? c.open : c.closed}
               </p>
             ) : null}

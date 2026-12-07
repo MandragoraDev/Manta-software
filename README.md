@@ -18,7 +18,7 @@ npm run lint     # ESLint
 | Paquetes, tabla comparativa y add-ons | `src/data/plans.ts` |
 | Servicios del Bento Grid | `src/data/services.ts` |
 | Preguntas frecuentes | `src/data/faq.ts` |
-| Tecnologías del marquee | `src/data/tech.ts` |
+| "Situaciones que resolvemos" (home) | `src/data/situations.ts` |
 | Textos de la interfaz | `src/i18n/es.ts` y `src/i18n/en.ts` |
 
 - Los datos traducibles usan la forma `{ es: "…", en: "…" }`.
@@ -50,8 +50,8 @@ src/
 ├─ components/
 │  ├─ brand/            MantaMark (trazo SVG), AnimatedManta, MantaLogo
 │  ├─ layout/           Navbar, MobileMenu, LanguageSwitcher, Footer, ScrollProgress, WhatsAppFab
-│  ├─ ui/               Button (magnético), SpotlightCard, Reveal, Marquee, Counter, Accordion, iconos sociales
-│  ├─ mockups/          Mockups HTML/CSS escalables (dashboard y proyectos)
+│  ├─ ui/               Button (magnético), SpotlightCard, Reveal, Accordion, iconos sociales
+│  ├─ mockups/          Mockups HTML/CSS escalables de los proyectos
 │  ├─ projects/         ProjectCard, ProjectVisual
 │  └─ sections/         Secciones por página (home, services, projects, about, contact, shared)
 ├─ config/site.ts       Configuración central
@@ -66,3 +66,4 @@ src/
 - **i18n sin rutas:** el idioma vive en `localStorage` (o se detecta del navegador). Un script en `<head>` lo resuelve antes del primer pintado para evitar el "flash" de idioma; el cambio ES ↔ EN hace un crossfade.
 - **Animaciones:** solo `transform` y `opacity`. Las entradas sobre el pliegue usan CSS puro (visibles antes de hidratar, mejor LCP); el resto usa Framer Motion con `whileInView`. Se respeta `prefers-reduced-motion`.
 - **Mockups:** diseñados a un ancho "virtual" y escalados con container queries (`.mockup-root` en `globals.css`), sin imágenes.
+- **Hero "Del caos al sistema":** escena fija (sticky) donde piezas sueltas se ordenan en un panel al hacer scroll. El panel es HTML real; el desorden es solo un desplazamiento controlado por `--t` (ver `.assemble` en `globals.css`). Sin JavaScript o con movimiento reducido se muestra ordenado.

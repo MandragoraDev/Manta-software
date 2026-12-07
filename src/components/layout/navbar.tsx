@@ -35,7 +35,7 @@ export function Navbar() {
     <>
       <a
         href="#main"
-        className="sr-only rounded-full bg-accent px-4 py-2 font-semibold text-canvas focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
+        className="sr-only rounded-lg bg-fg px-4 py-2 font-medium text-canvas focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
       >
         {t.nav.skip}
       </a>
@@ -46,7 +46,7 @@ export function Navbar() {
           className={cn(
             "mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-2xl border pl-4 pr-2.5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-out-expo sm:pl-5",
             scrolled
-              ? "border-line bg-canvas/65 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.75)] backdrop-blur-xl backdrop-saturate-150"
+              ? "border-line bg-canvas/80 backdrop-blur-xl"
               : "border-transparent bg-transparent",
           )}
         >
@@ -64,7 +64,7 @@ export function Navbar() {
                     aria-current={active ? "page" : undefined}
                     onMouseEnter={() => setHovered(link.href)}
                     className={cn(
-                      "relative isolate block px-4 py-2 text-sm font-medium transition-colors duration-300",
+                      "relative isolate block px-4 py-2 text-[0.85rem] transition-colors duration-300",
                       active ? "text-fg" : "text-muted hover:text-fg",
                     )}
                   >
@@ -72,7 +72,7 @@ export function Navbar() {
                       <motion.span
                         layoutId="nav-hover"
                         aria-hidden
-                        className="absolute inset-0 -z-10 rounded-full bg-white/[0.06]"
+                        className="absolute inset-0 -z-10 rounded-md bg-white/[0.04]"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     ) : null}
@@ -81,7 +81,7 @@ export function Navbar() {
                       <motion.span
                         layoutId="nav-active"
                         aria-hidden
-                        className="absolute inset-x-4 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-accent to-transparent"
+                        className="absolute inset-x-4 bottom-0.5 h-px bg-fg/40"
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     ) : null}

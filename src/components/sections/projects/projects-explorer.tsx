@@ -49,7 +49,7 @@ export function ProjectsExplorer() {
                   <motion.span
                     layoutId="filter-pill"
                     aria-hidden
-                    className="absolute inset-0 -z-10 rounded-full bg-accent shadow-[0_0_24px_-4px_rgb(34_211_238/0.6)]"
+                    className="absolute inset-0 -z-10 rounded-full bg-fg"
                     transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   />
                 ) : null}
@@ -63,7 +63,7 @@ export function ProjectsExplorer() {
         </LayoutGroup>
       </div>
 
-      <motion.div layout className="mt-10 grid gap-4 md:grid-cols-2">
+      <motion.div layout className="mt-12 grid gap-3 md:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((project) => (
             <motion.div
@@ -81,7 +81,7 @@ export function ProjectsExplorer() {
       </motion.div>
 
       {visible.length === 0 ? (
-        <p className="mt-10 rounded-3xl border border-dashed border-line-strong p-12 text-center text-muted">
+        <p className="mt-10 rounded-2xl border border-dashed border-line-strong p-12 text-center text-muted">
           {t.projectsPage.empty}
         </p>
       ) : null}

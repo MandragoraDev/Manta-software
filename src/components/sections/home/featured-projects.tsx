@@ -12,11 +12,7 @@ export function FeaturedProjects() {
   const [first, ...rest] = featuredProjects;
 
   return (
-    <section className="relative py-24 sm:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-1/3 -z-10 h-[40rem] bg-[radial-gradient(ellipse_at_center,rgb(99_102_241/0.1),transparent_65%)]"
-      />
+    <section className="relative border-t border-line py-28 sm:py-36">
       <div className="container-page">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading eyebrow={t.featured.eyebrow} title={t.featured.title} subtitle={t.featured.subtitle} />
@@ -25,7 +21,7 @@ export function FeaturedProjects() {
           </ButtonLink>
         </div>
 
-        <div className="mt-14 grid gap-4 lg:grid-cols-2">
+        <div className="mt-16 grid gap-3 lg:grid-cols-2">
           {first ? (
             <Reveal className="lg:col-span-2">
               <ProjectCard project={first} layout="wide" />

@@ -22,7 +22,7 @@ export function WhatsAppFab() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 8 }}
             transition={{ duration: 0.35, ease: EASE_OUT }}
-            className="glass pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-fg shadow-xl"
+            className="glass pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-lg px-3.5 py-2 text-[0.82rem] text-fg"
           >
             {t.common.whatsappTooltip}
           </motion.span>
@@ -37,10 +37,9 @@ export function WhatsAppFab() {
         onMouseLeave={() => setShowTip(false)}
         onFocus={() => setShowTip(true)}
         onBlur={() => setShowTip(false)}
-        className="group relative flex size-14 items-center justify-center rounded-full border border-white/10 bg-surface/85 text-whatsapp shadow-[0_18px_40px_-12px_rgb(0_0_0/0.7),0_0_0_1px_rgb(37_211_102/0.15)] backdrop-blur-xl transition-[transform,background-color] duration-300 ease-out-expo hover:scale-105 hover:bg-surface"
+        className="group relative flex size-12 items-center justify-center rounded-full border border-line-strong bg-surface/90 text-fg/80 backdrop-blur-xl transition-[color,border-color,background-color] duration-300 ease-out-expo hover:border-white/25 hover:text-whatsapp"
       >
-        <span aria-hidden className="absolute inset-0 rounded-full border border-whatsapp/40 animate-pulse-ring" />
-        <WhatsAppIcon className="size-6" />
+        <WhatsAppIcon className="size-5" />
       </a>
     </div>
   );

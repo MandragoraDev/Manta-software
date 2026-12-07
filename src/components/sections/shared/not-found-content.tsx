@@ -9,15 +9,14 @@ export function NotFoundContent() {
   return (
     <section className="relative isolate flex min-h-[90svh] items-center overflow-hidden pb-24 pt-36">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="bg-grid mask-radial-fade absolute inset-0 opacity-60" />
-        <div className="absolute left-1/2 top-1/2 size-[44rem] -translate-x-1/2 -translate-y-1/2 animate-aurora-c rounded-full bg-[radial-gradient(closest-side,rgb(99_102_241/0.2),transparent)]" />
+        <div className="absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_55%_60%_at_50%_0%,rgb(255_255_255/0.04),transparent)]" />
       </div>
       <div className="container-page flex flex-col items-center text-center">
-        <div className="w-56 opacity-80 sm:w-72">
-          <AnimatedManta gradient strokeWidth={14} duration={2.6} className="w-full" />
+        <div className="w-52 text-fg/40 sm:w-64">
+          <AnimatedManta strokeWidth={8} duration={3} className="w-full" />
         </div>
-        <p className="enter-up mt-10 font-mono text-sm text-accent [--d:0.2s]">404</p>
-        <h1 className="enter-up text-gradient mt-4 max-w-3xl text-4xl font-semibold sm:text-6xl [--d:0.3s]">
+        <p className="enter-up mt-10 font-mono text-xs tracking-[0.2em] text-subtle [--d:0.2s]">404</p>
+        <h1 className="enter-up mt-5 max-w-3xl text-5xl leading-[1.02] text-fg sm:text-7xl [--d:0.3s]">
           {t.notFound.title}
         </h1>
         <p className="enter-up mt-6 max-w-lg text-lg text-muted [--d:0.4s]">{t.notFound.body}</p>

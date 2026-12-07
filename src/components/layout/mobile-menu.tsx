@@ -56,10 +56,6 @@ export function MobileMenu({ open, onClose, isActive }: MobileMenuProps) {
           transition={{ duration: 0.4, ease: EASE_OUT }}
           className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-canvas/[0.97] backdrop-blur-2xl lg:hidden"
         >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(34_211_238/0.16),transparent)]"
-          />
           <div className="relative flex h-[4.75rem] items-center justify-between px-6 pt-3">
             <Link href="/" onClick={onClose} aria-label={siteConfig.name}>
               <MantaLogo />
@@ -103,8 +99,8 @@ export function MobileMenu({ open, onClose, isActive }: MobileMenuProps) {
                   <span className="font-mono text-xs text-subtle">0{index + 1}</span>
                   <span
                     className={cn(
-                      "font-display text-4xl font-semibold tracking-[-0.03em] transition-colors",
-                      isActive(link.href) ? "text-accent" : "text-fg group-hover:text-accent",
+                      "font-display text-[2.6rem] leading-none transition-colors",
+                      isActive(link.href) ? "text-fg" : "text-muted group-hover:text-fg",
                     )}
                   >
                     {t.nav[link.key]}
